@@ -119,4 +119,65 @@
 # print()
 # f8 = Dota2_players('Титан', 5620, 'и более', 'вершина мастерства, попадание в топ региона')
 # f8.rank()
+import random
 
+
+class Dota2_heroes:
+    def __init__(self, n='Имя', t='Тип', xp='ХР', m='Мана',
+                 s='Скорость', at1='Атака1', at2='Атака2',
+                 r1='Обзор_Д', r2='Обзор_Н'):
+        self.name = n
+        self.type = t
+        self.xp = xp
+        self.mana = m
+        self.speed = s
+        self.attack1 = at1
+        self.attack2 = at2
+        self.review1 = r1
+        self.review2 = r2
+
+    def five_ndicators(self):
+        print(f'Герой {self.name} типа {self.type}, имеет след. статы на старте:\n'
+              f'Здоровье {self.xp}, Мана {self.mana}, скр. {self.speed}')
+
+    def attack_review(self):
+        user_input = input('Хочешь узнать параметры атаки и радиус обзора\n'
+                           'героя на старте игры (yes/no):').strip().lower()
+        if user_input == 'yes':
+            user_input1 = input('Введи время суток (day/night):').strip().lower()
+            self.random = random.randint(self.attack1, self.attack2)
+            if user_input1 == 'day':
+                print(f'Атака героя {self.name}, будет {self.random}\n'
+                      f'А его обзор днём {self.review1} едениц.')
+            elif user_input1 == 'night':
+                print(f'Атака героя {self.name}, будет {self.random}\n'
+                      f'А его обзор ночью {self.review2} едениц.')
+        elif user_input =='no':
+            print(f'Атака героя {self.name}, будет в диапазоне от {self.attack1} до {self.attack2} \n'
+                  f'А его обзор:\n'
+                  f'Днём {self.review1} едениц.\n'
+                  f'Ночью {self.review2} едениц.')
+
+
+# имя, тип, хр, мана, скр, атака, обзор
+
+
+f1 = Dota2_heroes('Dawnbreaker', 'Силач', 670, 315, 300, 49, 53, 1800, 800)
+f1.five_ndicators()
+f1.attack_review()
+print()
+f2 = Dota2_heroes('Vengeful Spirit', 'Ловкач', 560, 303, 295, 51, 57, 1800, 800)
+f2.five_ndicators()
+f2.attack_review()
+print()
+f3 = Dota2_heroes('Rubick', 'Интелектуал', 582, 363, 290, 49, 55, 1800, 800)
+f3.five_ndicators()
+f3.attack_review()
+print()
+f4 = Dota2_heroes('Marci', 'Универсал', 625, 303, 315, 56, 60, 1800, 800)
+f4.five_ndicators()
+f4.attack_review()
+print()
+f5 = Dota2_heroes('Night Stalker', 'Силач', 625, 255, 295, 63, 67, 800, 1800)
+f5.five_ndicators()
+f5.attack_review()
